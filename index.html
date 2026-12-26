@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Activity Platform</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>Learning Activity Platform</h1>
+    <p>Learn, explore, practice and track your progress.</p>
+
+    <nav>
+    <a href="#home">Home</a>
+    <a href="#admin">Admin Panel</a>
+    <a href="#activities">Activities</a>
+    <a href="#practices">Practices</a>
+    <a href="#progress">Progress</a>
+</nav>
+</header>
+
+<main>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="panel">
+        <h2>Welcome!</h2>
+        <p>
+            Welcome to our interactive learning platform.
+            Explore different activities, complete practice
+            exercises and improve your skills.
+        </p>
+        
+<div class="demo-notice">
+    <div class="notice-title">⚠️ Demo Notice</div>
+
+    <p>
+        This platform uses simulated learning activities for educational
+        demonstration purposes only. The scenarios and responses are
+        illustrative and do not represent real professional assessments.
+        This platform is not a substitute for professional therapy,
+        mental health care, or medical advice.
+    </p>
+</div>
+
+
+        <h3>Demo Sign In</h3>
+
+        <form id="demoForm">
+            <label for="nickname">Enter your nickname:</label>
+            <input
+                type="text"
+                id="nickname"
+                placeholder="Your nickname"
+                maxlength="20"
+                required
+            >
+            <button type="submit">Sign In</button>
+        </form>
+    </section>
+<!-- ADMIN MANAGEMENT SECTION -->
+<section id="admin" class="panel">
+
+    <h2>Admin Management Panel</h2>
+
+    <p>
+        Manage learning activities and practice exercises.
+        Create new content, edit existing content and save changes.
+    </p>
+
+    <div class="admin-options">
+
+        <div class="admin-card">
+            <h3>Activity Management</h3>
+            <p>
+                Create, edit and manage learning activities.
+            </p>
+            <a href="#activities">
+                <button type="button">Manage Activities</button>
+            </a>
+        </div>
+
+        <div class="admin-card">
+            <h3>Practice Management</h3>
+            <p>
+                Create, edit and manage practice exercises.
+            </p>
+            <a href="#practices">
+                <button type="button">Manage Practices</button>
+            </a>
+        </div>
+
+    </div>
+
+    <p class="admin-note">
+        Changes are saved locally in the browser.
+    </p>
+
+</section>
+    <!-- PROFILE SECTION -->
+    <section id="profile" class="panel" hidden>
+        <h2>Your Profile</h2>
+        <p>Welcome, <strong id="profileName"></strong>!</p>
+        <p>Demo account – No real authentication.</p>
+        <button id="signOut" class="secondary-btn">Sign Out</button>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="panel">
+        <h2>About This Platform</h2>
+        <p>
+            This application provides interactive learning
+            activities and practice exercises to help
+            participants develop their knowledge and skills.
+        </p>
+
+        <h3>Activity Types</h3>
+        <ul>
+            <li>Game or Challenge</li>
+            <li>Story or Scenario</li>
+            <li>Experiment or Simulation</li>
+            <li>Quiz</li>
+        </ul>
+
+        <h3>Privacy Information</h3>
+<p>
+    This is a demonstration application.
+    The nickname and learning data are stored
+    locally in the browser.
+</p>
+
+<h3>Demo and Safety Notice</h3>
+<p>
+    This platform contains fictional and simulated
+    learning scenarios created for educational and
+    demonstration purposes only.
+    The activities and practices are optional
+    self-reflection exercises. They are not therapy,
+    medical advice, or a substitute for professional
+    mental health support.
+</p>
+    </section>
+
+    <!-- ACTIVITIES SECTION -->
+    <section id="activities" class="panel">
+        <h2>Learning Activities</h2>
+
+        <p>
+            Explore different learning activities.
+            Each activity contains instructions, reflection
+            questions, outcome tags and a matching practice.
+        </p>
+
+
+<!-- TWO SIMULATED JOURNEYS -->
+<div class="panel" id="choicePracticeFlow">
+
+    <h2>Connect the Two Simulated Journeys</h2>
+
+    <p>
+        Explore two fictional learning scenarios. Make a choice,
+        reflect on what influenced your decision, understand the
+        possible outcome and connect it to a suitable practice.
+    </p>
+
+    <!-- JOURNEY 1: EXAM ANXIETY -->
+    <div class="journey-card">
+
+        <h3>Journey 1: Fear of Failure and Exam Anxiety</h3>
+
+        <p>
+            A student has an upcoming examination and is worried
+            about failing. The syllabus feels difficult to complete
+            and the student is unsure how to begin.
+        </p>
+
+        <h4>Make a Choice</h4>
+
+        <div class="choice-options">
+            <button class="choice-btn"
+                data-journey="exam"
+                data-choice="A">
+                A. Divide the syllabus into small study goals
+            </button>
+
+            <button class="choice-btn"
+                data-journey="exam"
+                data-choice="B">
+                B. Avoid studying because of fear of failure
+            </button>
+
+            <button class="choice-btn"
+                data-journey="exam"
+                data-choice="C">
+                C. Try to study everything at the last minute
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JOURNEY 2: PHONE USAGE -->
+    <div class="journey-card">
+
+        <h3>Journey 2: Phone Usage and Study Distractions</h3>
+
+        <p>
+            A student plans to study but keeps checking phone
+            notifications and social media. The student notices
+            that this is affecting concentration.
+        </p>
+
+        <h4>Make a Choice</h4>
+
+        <div class="choice-options">
+            <button class="choice-btn"
+                data-journey="phone"
+                data-choice="A">
+                A. Keep checking notifications while studying
+            </button>
+
+            <button class="choice-btn"
+                data-journey="phone"
+                data-choice="B">
+                B. Put the phone aside for a short focused session
+            </button>
+
+            <button class="choice-btn"
+                data-journey="phone"
+                data-choice="C">
+                C. Set a phone-use intention and take a short pause
+            </button>
+        </div>
+
+    </div>
+
+    <!-- REFLECTION AND PRACTICE RESULT -->
+    <div id="choiceReflection" hidden>
+
+        <h3>Immediate Reflection</h3>
+        <p id="reflectionMessage"></p>
+
+<h3>Reflection Questions</h3>
+<ul id="choiceReflectionQuestions"></ul>
+
+<h3>Your Reflection</h3>
+
+<label for="journeyReflectionInput" id="journeyReflectionLabel">
+    What influenced your choice?
+</label>
+
+<textarea
+    id="journeyReflectionInput"
+    placeholder="Write your thoughts and reflection here..."
+    rows="4"
+></textarea>
+
+<button type="button" id="saveJourneyReflection">
+    Save Journey Reflection
+</button>
+
+<p id="journeySaveMessage"></p>
+
+<h3>Possible Outcome</h3>
+<p id="outcomeMessage"></p>
+
+
+        <h3>Suggested Practice</h3>
+        <div id="suggestedPractice"></div>
+
+        <button type="button" id="startSuggestedPractice">
+            Start Suggested Practice
+        </button>
+
+    </div>
+
+</div>
+
+
+        <div class="section-heading">
+            <h3>Available Activities</h3>
+            <button id="showActivityForm">+ Add Activity</button>
+        </div>
+
+        <!-- ACTIVITY EDITOR -->
+        <div id="activityEditor" class="editor" hidden>
+            <h3 id="activityFormTitle">Create Activity</h3>
+
+            <form id="activityForm">
+
+                <label for="activityTitle">Activity Title</label>
+                <input
+                    type="text"
+                    id="activityTitle"
+                    required
+                    placeholder="Enter activity title"
+                >
+
+                <label for="activityType">Activity Type</label>
+                <select id="activityType" required>
+                    <option value="game">Game or Challenge</option>
+                    <option value="story">Story or Scenario</option>
+                    <option value="simulation">Experiment or Simulation</option>
+                    <option value="quiz">Quiz</option>
+                </select>
+
+                <label for="activityDescription">Description / Scenario</label>
+                <textarea
+                    id="activityDescription"
+                    required
+                    placeholder="Describe the activity or scenario"
+                ></textarea>
+
+                <label for="activityInstructions">Instructions</label>
+                <textarea
+                    id="activityInstructions"
+                    required
+                    placeholder="Explain how the participant should complete this activity"
+                ></textarea>
+
+                <label for="activityContent">Activity Content</label>
+                <textarea
+                    id="activityContent"
+                    placeholder="Enter challenge details, story choices, simulation steps or quiz questions and answers"
+                ></textarea>
+
+                <label for="reflectionQuestions">
+                    Reflection Questions
+                </label>
+                <textarea
+                    id="reflectionQuestions"
+                    placeholder="Enter questions, one per line"
+                ></textarea>
+
+                <label for="outcomeTags">
+                    Outcome Tags
+                </label>
+                <input
+                    type="text"
+                    id="outcomeTags"
+                    placeholder="Example: problem-solving, creativity, observation"
+                >
+
+                <label for="activityPractice">
+                    Matching Practice
+                </label>
+                <select id="activityPractice">
+                    <option value="">No practice linked</option>
+                </select>
+
+                <div class="form-actions">
+                    <button type="submit">Save Activity</button>
+                    <button
+                        type="button"
+                        id="cancelActivity"
+                        class="secondary-btn"
+                    >
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ACTIVITY LIST -->
+        <div id="activityList" class="item-list"></div>
+    </section>
+
+    <!-- PRACTICES SECTION -->
+    <section id="practices" class="panel">
+        <h2>Practice Exercises</h2>
+
+        <p>
+            Practice exercises help participants apply
+            the knowledge gained from learning activities.
+        </p>
+
+        <div class="section-heading">
+            <h3>Available Practices</h3>
+            <button id="showPracticeForm">+ Add Practice</button>
+        </div>
+
+        <!-- PRACTICE EDITOR -->
+        <div id="practiceEditor" class="editor" hidden>
+            <h3 id="practiceFormTitle">Create Practice</h3>
+
+            <form id="practiceForm">
+
+                <label for="practiceTitle">Practice Title</label>
+                <input
+                    type="text"
+                    id="practiceTitle"
+                    required
+                    placeholder="Enter practice title"
+                >
+
+                <label for="practiceDescription">Description</label>
+                <textarea
+                    id="practiceDescription"
+                    required
+                    placeholder="Describe the practice exercise"
+                ></textarea>
+
+                <label for="practiceInstructions">Practice Instructions</label>
+                <textarea
+                    id="practiceInstructions"
+                    required
+                    placeholder="Explain the steps to complete the exercise"
+                ></textarea>
+
+                <label for="practiceTags">Related Outcome Tags</label>
+                <input
+                    type="text"
+                    id="practiceTags"
+                    placeholder="Example: observation, problem-solving"
+                >
+
+                <div class="form-actions">
+                    <button type="submit">Save Practice</button>
+                    <button
+                        type="button"
+                        id="cancelPractice"
+                        class="secondary-btn"
+                    >
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="practiceList" class="item-list"></div>
+
+<div id="practiceSession" class="panel" hidden>
+    <h3 id="sessionTitle"></h3>
+    <p id="sessionMessage"></p>
+
+    <button id="startPractice">Start Practice</button>
+    <button id="finishPractice" hidden>Finish Practice</button>
+    <button id="skipPractice" class="secondary-btn">Skip Practice</button>
+    <button id="stopPractice" class="danger-btn" hidden>Stop Practice</button>
+
+    <p id="sessionReflection" hidden>
+        Optional reflection: What did you notice during this activity?
+    </p>
+</div>
+    </section>
+
+    <!-- PROGRESS SECTION -->
+    <section id="progress" class="panel">
+        <h2>Your Progress</h2>
+
+        <p>
+            Track completed activities and review
+            your learning progress.
+        </p>
+
+        <div class="progress-box">
+            <h3>Activity Completion</h3>
+            <p id="progressText">0 of 0 activities completed</p>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+            <p id="progressPercentage">0% completed</p>
+        </div>
+
+        <h3>Completed Activities</h3>
+        <ul id="completedList">
+            <li>No activities completed yet.</li>
+        </ul>
+
+
+<h3>Simulated Journey History</h3>
+
+<div id="journeyLogList">
+    <p>No simulated journeys recorded yet.</p>
+</div>
+
+
+<h3>Practice Progress and History</h3>
+
+<p>
+    Review completed practice activities and their
+    completion dates. Each completed attempt is
+    recorded separately.
+</p>
+
+<div class="progress-box">
+    <h3>Total Completed Practice Attempts</h3>
+    <p id="practiceAttemptCount">0 attempts completed</p>
+</div>
+
+<div id="practiceLogList">
+    <p>No practice attempts logged yet.</p>
+</div>
+
+<h4>Practice History</h4>
+
+<p>
+    Review the practices completed and the dates on which
+    they were logged. Multiple attempts are displayed separately.
+</p>
+
+<div id="practiceLogList">
+    <p>No practice attempts logged yet.</p>
+</div>
+
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Learning Activity Platform | SIP Project Demo</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
