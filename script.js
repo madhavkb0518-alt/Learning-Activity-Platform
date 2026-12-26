@@ -5,11 +5,19 @@
 
 
 // GET HTML ELEMENTS
+
 const demoForm = document.getElementById("demoForm");
 const nickname = document.getElementById("nickname");
 const profile = document.getElementById("profile");
 const profileName = document.getElementById("profileName");
 const signOut = document.getElementById("signOut");
+const adminLoginForm = document.getElementById("adminLoginForm");
+const adminPassword = document.getElementById("adminPassword");
+const adminLoginMessage = document.getElementById("adminLoginMessage");
+const adminPanel = document.getElementById("adminPanel");
+let isAdmin = false;
+document.getElementById("showActivityForm").hidden = true;
+document.getElementById("showPracticeForm").hidden = true;
 
 const activityForm = document.getElementById("activityForm");
 const activityEditor = document.getElementById("activityEditor");
@@ -321,6 +329,27 @@ signOut.addEventListener("click", function() {
     demoForm.hidden = false;
     nickname.value = "";
 });
+// ADMIN LOGIN
+adminLoginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (adminPassword.value === "admin123") {
+        isAdmin = true;
+        document.getElementById("adminLogin").hidden = true;
+        adminPanel.hidden = false;
+        document.getElementById("showActivityForm").hidden = false;
+document.getElementById("showPracticeForm").hidden = false;
+        adminLoginMessage.textContent = "";
+        adminPassword.value = "";
+
+        alert("Admin login successful!");
+        renderActivities();
+renderPractices();
+    } else {
+        adminLoginMessage.textContent = "Incorrect password. Try again.";
+        adminPassword.value = "";
+    }
+});
 
 
 // ==========================================
@@ -329,6 +358,7 @@ signOut.addEventListener("click", function() {
 
 document.getElementById("showActivityForm").addEventListener("click", function() {
     resetActivityForm();
+    if (!isAdmin) return;
     activityEditor.hidden = false;
     activityEditor.scrollIntoView({ behavior: "smooth" });
 });
@@ -352,6 +382,7 @@ function resetActivityForm() {
 // SAVE OR UPDATE ACTIVITY
 activityForm.addEventListener("submit", function(event) {
     event.preventDefault();
+    if (!isAdmin) return;
 
     const title = document.getElementById("activityTitle").value.trim();
     const type = document.getElementById("activityType").value;
@@ -488,15 +519,17 @@ function renderActivities() {
                     ${activity.completed ? "Mark Incomplete" : "Mark Complete"}
                 </button>
 
-                <button class="secondary-btn"
-                    data-action="edit" data-id="${activity.id}">
-                    Edit
-                </button>
+                ${isAdmin ? `
+    <button class="secondary-btn"
+        data-action="edit" data-id="${activity.id}">
+        Edit
+    </button>
 
-                <button class="danger-btn"
-                    data-action="delete" data-id="${activity.id}">
-                    Delete
-                </button>
+    <button class="danger-btn"
+        data-action="delete" data-id="${activity.id}">
+        Delete
+    </button>
+` : ""}
             </div>
         `;
 
@@ -516,6 +549,9 @@ activityList.addEventListener("click", function(event) {
 
     const id = Number(button.dataset.id);
     const action = button.dataset.action;
+    if ((action === "edit-practice" || action === "delete-practice") && !isAdmin) {
+    return;
+}
 
     const activity = activities.find(item => item.id === id);
 
@@ -575,6 +611,7 @@ renderProgress();
 
 document.getElementById("showPracticeForm").addEventListener("click", function() {
     resetPracticeForm();
+    if (!isAdmin) return;
     practiceEditor.hidden = false;
     practiceEditor.scrollIntoView({ behavior: "smooth" });
 });
@@ -598,6 +635,7 @@ function resetPracticeForm() {
 // SAVE OR UPDATE PRACTICE
 practiceForm.addEventListener("submit", function(event) {
     event.preventDefault();
+    if (!isAdmin) return;
 
     const title = document.getElementById("practiceTitle").value.trim();
     const description = document.getElementById("practiceDescription").value.trim();
@@ -698,6 +736,7 @@ function renderPractices() {
         Start Practice
     </button>
 
+  ${isAdmin ? `
     <button class="secondary-btn"
         data-action="edit-practice" data-id="${practice.id}">
         Edit
@@ -707,7 +746,7 @@ function renderPractices() {
         data-action="delete-practice" data-id="${practice.id}">
         Delete
     </button>
-
+` : ""}
 </div>
         `;
 
@@ -727,6 +766,9 @@ practiceList.addEventListener("click", function(event) {
 
     const id = Number(button.dataset.id);
     const action = button.dataset.action;
+    if ((action === "edit" || action === "delete") && !isAdmin) {
+    return;
+}
 
     const practice = practices.find(item => item.id === id);
 
