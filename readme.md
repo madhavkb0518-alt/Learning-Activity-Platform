@@ -27,3 +27,52 @@ https://github.com/madhavkb0518-alt/Learning-Activity-Platform
 
 ## Note
 This project is developed as part of the Student Innovation Program (SIP).
+
+
+## Testing and Retest Results
+
+The Learning Activity Platform was tested to identify and fix issues affecting the main user journey and administrator functionality.
+
+### 1. Activity Testing
+- Verified that learning activities are displayed correctly.
+- Tested opening and completing activities.
+- Confirmed that completed activities update the user's progress.
+
+### 2. Practice Testing
+- Verified that practice activities are displayed correctly.
+- Tested starting and completing practice sessions.
+- Checked that practice records are saved.
+
+### 3. Progress Tracking
+- Tested progress updates after completing activities and practices.
+- Refreshed the website and verified that saved progress remained available.
+- Confirmed that LocalStorage maintains data in the same browser.
+
+### 4. Administrator Access Testing
+- Tested administrator login using the demonstration password.
+- Verified that regular users cannot access Add, Edit, and Delete controls.
+- Verified that administrators can add, edit, and delete activities and practices.
+- Tested incorrect password handling.
+
+### 5. Complete User Journey
+Tested the complete workflow:
+
+1. Open a learning activity.
+2. Complete the activity.
+3. Open the related practice.
+4. Complete the practice.
+5. Check the updated progress.
+
+The workflow was successfully tested.
+
+### 6. Scope and Limitations
+- The application is a front-end prototype using HTML, CSS, and JavaScript.
+- User data is stored using browser LocalStorage.
+- Data is browser-specific and is not synchronised across devices.
+- Administrator password checking is demonstration-level only and is not secure server-side authentication.
+- Activities and practices are simulated educational content, not professional therapy or medical advice.
+
+### 7. Remaining Improvements
+- Implement secure server-side administrator authentication.
+- Introduce a backend database for synchronised user data.
+- Perform additional testing across different devices and browsers.
