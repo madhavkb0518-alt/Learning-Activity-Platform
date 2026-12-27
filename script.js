@@ -804,6 +804,17 @@ practiceList.addEventListener("click", function(event) {
             return;
         }
 
+        const usedByJourney = Object.values(journeyResults).some(journey =>
+            Object.values(journey).some(result =>
+                Number(result.practiceId) === id
+            )
+        );
+
+        if (usedByJourney) {
+            alert("This practice is required by a simulated journey and cannot be deleted.");
+            return;
+        }
+
         if (confirm("Are you sure you want to delete this practice?")) {
             practices = practices.filter(item => item.id !== id);
 
