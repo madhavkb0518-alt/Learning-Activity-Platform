@@ -12,12 +12,13 @@
     <h1>Learning Activity Platform</h1>
     <p>Learn, explore, practice and track your progress.</p>
 
-    <nav>
+<nav>
     <a href="#home">Home</a>
     <a href="#admin">Admin Panel</a>
     <a href="#activities">Activities</a>
     <a href="#practices">Practices</a>
     <a href="#progress">Progress</a>
+    <a href="#projectDocumentation">Project Documentation</a>
 </nav>
 </header>
 
@@ -534,6 +535,43 @@
 </footer>
 
 <script src="script.js"></script>
+<section id="projectDocumentation" class="panel">
+    <h2>Project Fixes & Testing</h2>
 
+    <h3>Issues Addressed</h3>
+    <ul>
+        <li>Administrator access restricted to authorised users.</li>
+        <li>Regular users cannot access Add, Edit and Delete controls.</li>
+        <li>Incorrect administrator passwords are rejected.</li>
+        <li>Learning progress is maintained using LocalStorage.</li>
+    </ul>
+
+    <h3>Testing and Retest Results</h3>
+    <ul>
+        <li>Learning activities display and complete successfully.</li>
+        <li>Practice activities can be started and completed.</li>
+        <li>Progress updates after completing activities and practices.</li>
+        <li>Administrator login and access restrictions were tested.</li>
+        <li>Administrator Add, Edit and Delete operations were tested.</li>
+    </ul>
+
+    <h3>Project Scope</h3>
+    <p>
+        This project is a front-end learning activity platform
+        developed using HTML, CSS and JavaScript. It provides
+        learning activities, practice sessions, progress tracking
+        and administrator management. Data is stored using LocalStorage.
+    </p>
+
+    <h3>Remaining Known Issues and Limitations</h3>
+    <ul>
+        <li>No backend database or cross-device synchronisation.</li>
+        <li>Administrator authentication is a demonstration feature,
+            not secure server-side authentication.</li>
+        <li>Further cross-browser and device testing is required.</li>
+        <li>The educational activities are not professional therapy
+            or medical advice.</li>
+    </ul>
+</section>
 </body>
 </html>
