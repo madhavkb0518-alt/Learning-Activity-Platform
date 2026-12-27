@@ -84,6 +84,7 @@ The workflow was successfully tested.
 - Corrected the stylesheet reference in `index.html` from `Style.css` to `style.css`. This resolves the filename case mismatch that could prevent CSS from loading on case-sensitive hosting systems.
 - Added a Simulated Content notice explaining that the learning journeys are fictional scenarios.
 - Added an Important Notice clarifying that the platform supports self-discovery and personal reflection, not therapy, diagnosis or medical advice.
+- Prevented deletion of practices that are required by simulated learning journeys. The deletion handler now checks whether a practice is referenced by a journey before allowing deletion.
 
 ### 2. Retesting Results
 
@@ -97,6 +98,10 @@ The workflow was successfully tested.
 | Journey 2 reflection and outcome | Passed |
 | Admin login and activity/practice management | Passed |
 | Simulated-content and scope notices | Visible |
+| Deletion protection for Exam Journey practice (ID 104) | Passed; deletion blocked with warning |
+| Deletion protection for Phone Usage Journey practice (ID 105) | Passed; deletion blocked with warning |
+| Exam Journey suggested practice after selection | Passed |
+| Phone Usage Journey suggested practice after selection | Passed |
 
 ### 3. Remaining Known Issues and Limitations
 
