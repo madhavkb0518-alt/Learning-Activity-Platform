@@ -76,3 +76,34 @@ The workflow was successfully tested.
 - Implement secure server-side administrator authentication.
 - Introduce a backend database for synchronised user data.
 - Perform additional testing across different devices and browsers.
+
+## Task 5 – Fixes and Retest Record
+
+### 1. Issues Fixed
+
+- Corrected the stylesheet reference in `index.html` from `Style.css` to `style.css`. This resolves the filename case mismatch that could prevent CSS from loading on case-sensitive hosting systems.
+- Added a Simulated Content notice explaining that the learning journeys are fictional scenarios.
+- Added an Important Notice clarifying that the platform supports self-discovery and personal reflection, not therapy, diagnosis or medical advice.
+
+### 2. Retesting Results
+
+| Feature | Retest Result |
+|---|---|
+| Website styling after stylesheet correction | Passed |
+| Small-screen layout | Passed; checked using iPhone 14 Pro device mode |
+| Journey 1 reflection and outcome | Passed |
+| Journey 1 reflection saving | Passed |
+| Suggested practice and progress update | Passed |
+| Journey 2 reflection and outcome | Passed |
+| Admin login and activity/practice management | Passed |
+| Simulated-content and scope notices | Visible |
+
+### 3. Remaining Known Issues and Limitations
+
+- Admin access uses a demonstration password in frontend JavaScript. It is not secure authentication for a production system.
+- Activity and progress data use browser local storage and are not synchronised across different devices.
+- The platform is an academic prototype and is not intended to replace professional support or medical advice.
+
+### 4. Conclusion
+
+The main learning journeys, reflection flow, practice flow, progress updates and administrative functions were checked. The identified stylesheet issue was corrected, and the relevant layout and functionality checks were repeated. The prototype also clearly communicates its simulated-content and non-therapy scope.
