@@ -77,38 +77,65 @@ The workflow was successfully tested.
 - Introduce a backend database for synchronised user data.
 - Perform additional testing across different devices and browsers.
 
-## Task 5 – Fixes and Retest Record
+## Task 5 – Prototype Fixes, Retesting and Known Issues
 
-### 1. Issues Fixed
+### 1. Issues Identified and Fixes Implemented
 
-- Corrected the stylesheet reference in `index.html` from `Style.css` to `style.css`. This resolves the filename case mismatch that could prevent CSS from loading on case-sensitive hosting systems.
-- Added a Simulated Content notice explaining that the learning journeys are fictional scenarios.
-- Added an Important Notice clarifying that the platform supports self-discovery and personal reflection, not therapy, diagnosis or medical advice.
-- Prevented deletion of practices that are required by simulated learning journeys. The deletion handler now checks whether a practice is referenced by a journey before allowing deletion.
+| Area | Issue or improvement | Fix implemented |
+|---|---|---|
+| Website loading | Stylesheet filename case mismatch | Corrected `Style.css` to `style.css` in `index.html`. |
+| Simulated journeys | Required practices could be deleted, potentially breaking a journey | Added a reference check in `script.js` to prevent deletion of practices used by simulated journeys. |
+| Prototype transparency | Users needed clear information about fictional examples | Added a visible Simulated Content notice. |
+| Platform scope | Users needed clarification about the purpose of the platform | Added an Important Notice stating that the platform supports self-discovery and reflection, not therapy, diagnosis or medical advice. |
 
-### 2. Retesting Results
+### 2. Core-Flow Retesting Results
 
-| Feature | Retest Result |
+| Test performed | Expected behaviour | Actual result |
+|---|---|---|
+| Open a learning activity | Activity and reflection questions should appear | Passed |
+| Submit a reflection choice | Relevant reflection and outcome should appear | Passed |
+| Save reflection | Reflection should be saved | Passed |
+| Start suggested practice | Matching practice should open | Passed |
+| Complete suggested practice | Progress should update | Passed |
+| Refresh the website | Previously saved progress should remain available in the same browser | Passed |
+| Complete a second learning journey | Its reflection, outcome and suggested practice should work | Passed |
+
+### 3. Administrator Retesting Results
+
+| Test performed | Actual result |
 |---|---|
-| Website styling after stylesheet correction | Passed |
-| Small-screen layout | Passed; checked using iPhone 14 Pro device mode |
-| Journey 1 reflection and outcome | Passed |
-| Journey 1 reflection saving | Passed |
-| Suggested practice and progress update | Passed |
-| Journey 2 reflection and outcome | Passed |
-| Admin login and activity/practice management | Passed |
-| Simulated-content and scope notices | Visible |
-| Deletion protection for Exam Journey practice (ID 104) | Passed; deletion blocked with warning |
-| Deletion protection for Phone Usage Journey practice (ID 105) | Passed; deletion blocked with warning |
-| Exam Journey suggested practice after selection | Passed |
-| Phone Usage Journey suggested practice after selection | Passed |
+| Administrator login with demonstration password | Passed |
+| Incorrect administrator password | Incorrect login handled |
+| Regular-user access to administrative controls | Restricted |
+| Administrator adds an activity or practice | Passed |
+| Administrator edits an activity or practice | Passed |
+| Administrator deletes an activity or practice | Passed |
+| Delete a practice required by Exam Journey (ID 104) | Blocked with warning |
+| Delete a practice required by Phone Usage Journey (ID 105) | Blocked with warning |
 
-### 3. Remaining Known Issues and Limitations
+### 4. Small-Screen and Interface Retesting
 
-- Admin access uses a demonstration password in frontend JavaScript. It is not secure authentication for a production system.
-- Activity and progress data use browser local storage and are not synchronised across different devices.
-- The platform is an academic prototype and is not intended to replace professional support or medical advice.
+- Tested the prototype using Chrome device mode with the iPhone 14 Pro viewport.
+- Checked that journey headings, reflection text and buttons remained visible and usable.
+- Checked for horizontal overflow.
+- Confirmed that the website styling remained intact after correcting the stylesheet reference.
 
-### 4. Conclusion
+**Result:** The tested small-screen layout remained usable without horizontal overflow.
 
-The main learning journeys, reflection flow, practice flow, progress updates and administrative functions were checked. The identified stylesheet issue was corrected, and the relevant layout and functionality checks were repeated. The prototype also clearly communicates its simulated-content and non-therapy scope.
+### 5. Simulated Content and Platform Scope
+
+The prototype interface displays:
+- A Simulated Content notice identifying fictional learning scenarios.
+- An Important Notice explaining that the platform supports self-discovery and personal reflection.
+- A clarification that the platform is not intended for therapy, diagnosis or medical advice.
+
+### 6. Remaining Known Issues
+
+1. Administrator authentication uses a demonstration password in frontend JavaScript and is not secure production-level authentication.
+2. User progress is stored in browser LocalStorage and is not synchronised across devices.
+3. Additional cross-browser and device testing is still required.
+4. The platform is an academic prototype and does not replace professional support.
+
+### 7. Conclusion
+
+The identified stylesheet and journey-linked practice deletion issues were corrected. The relevant learning journeys, reflection saving, suggested practices, progress updates, administrator operations and small-screen layout were retested. The prototype also communicates its simulated-content and non-therapy scope through visible interface notices.
