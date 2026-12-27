@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Learning Activity Platform</title>
-    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -12,12 +12,13 @@
     <h1>Learning Activity Platform</h1>
     <p>Learn, explore, practice and track your progress.</p>
 
-    <nav>
+<nav>
     <a href="#home">Home</a>
     <a href="#admin">Admin Panel</a>
     <a href="#activities">Activities</a>
     <a href="#practices">Practices</a>
     <a href="#progress">Progress</a>
+    <a href="#projectDocumentation">Project Documentation</a>
 </nav>
 </header>
 
@@ -175,13 +176,20 @@
 <!-- TWO SIMULATED JOURNEYS -->
 <div class="panel" id="choicePracticeFlow">
 
-    <h2>Connect the Two Simulated Journeys</h2>
+   <h2>Connect the Two Simulated Journeys</h2>
 
-    <p>
-        Explore two fictional learning scenarios. Make a choice,
-        reflect on what influenced your decision, understand the
-        possible outcome and connect it to a suitable practice.
-    </p>
+<p>
+<strong>Simulated Content:</strong> These are fictional learning
+scenarios created for demonstration and self-discovery.
+They do not represent real individuals or actual case records.
+Explore each scenario, make a choice, reflect on your decision,
+understand the possible outcome and connect it to a suitable practice.
+</p>
+<p class="scope-notice">
+    <strong>Important Notice:</strong> This prototype supports
+    self-discovery and personal reflection. It is not a substitute
+    for professional support, therapy, diagnosis or medical advice.
+</p>
 
     <!-- JOURNEY 1: EXAM ANXIETY -->
     <div class="journey-card">
@@ -534,6 +542,63 @@
 </footer>
 
 <script src="script.js"></script>
+
+<section id="projectDocumentation" class="panel">
+    <h2>Project Fixes & Testing</h2>
+
+    <h3>1. Issues Addressed</h3>
+    <ul>
+        <li>Corrected the stylesheet filename reference from Style.css to style.css.</li>
+        <li>Restricted administrator controls to authorised users.</li>
+        <li>Prevented deletion of practices required by simulated learning journeys.</li>
+        <li>Displayed the existing Simulated Content notice to identify fictional learning scenarios.</li>
+        <li>Displayed the existing Important Notice explaining the educational and self-reflection purpose of the platform.</li>
+    </ul>
+
+    <h3>2. Core Learning Flow Retest Results</h3>
+    <ul>
+        <li>Opening a learning activity: Passed.</li>
+        <li>Submitting a reflection choice and viewing its outcome: Passed.</li>
+        <li>Saving a reflection: Passed.</li>
+        <li>Opening the suggested practice: Passed.</li>
+        <li>Completing a practice and updating progress: Passed.</li>
+        <li>Refreshing the website and retaining saved progress: Passed.</li>
+        <li>Exam Journey reflection and suggested practice: Passed.</li>
+        <li>Phone Usage Journey reflection and suggested practice: Passed.</li>
+    </ul>
+
+    <h3>3. Administrator Retest Results</h3>
+    <ul>
+        <li>Administrator login and incorrect password handling: Tested.</li>
+        <li>Regular-user restrictions on administrative controls: Tested.</li>
+        <li>Adding, editing and deleting activities and practices: Tested.</li>
+        <li>Deleting Exam Journey practice (ID 104): Blocked with warning.</li>
+        <li>Deleting Phone Usage Journey practice (ID 105): Blocked with warning.</li>
+    </ul>
+
+    <h3>4. Small-Screen Retesting</h3>
+    <ul>
+        <li>Tested using Chrome device mode with an iPhone 14 Pro viewport.</li>
+        <li>Journey headings, reflection text and buttons remained visible.</li>
+        <li>No horizontal overflow was observed.</li>
+        <li>Website styling remained intact after the stylesheet correction.</li>
+    </ul>
+
+    <h3>5. Simulated Content and Platform Scope</h3>
+    <p><strong>Simulated Content:</strong> Learning journeys contain fictional scenarios created for demonstration and educational purposes.</p>
+    <p><strong>Important Notice:</strong> This platform supports self-discovery and personal reflection. It is not intended for therapy, diagnosis or medical advice.</p>
+
+    <h3>6. Remaining Known Issues and Limitations</h3>
+    <ul>
+        <li>Administrator authentication uses a frontend demonstration password and is not production-secure.</li>
+        <li>Progress is stored using browser LocalStorage and is not synchronised across devices.</li>
+        <li>Additional cross-browser and device testing is required.</li>
+        <li>The platform is an academic prototype and does not replace professional support.</li>
+    </ul>
+
+    <h3>7. Conclusion</h3>
+    <p>The identified issues were corrected and the relevant learning journeys, reflection saving, suggested practices, progress updates, administrator operations and tested small-screen layout were retested. Simulated content and platform limitations are communicated through visible notices and documentation.</p>
+</section>
 
 </body>
 </html>
