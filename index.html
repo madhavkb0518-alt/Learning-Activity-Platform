@@ -20,6 +20,11 @@
     <a href="#progress">Progress</a>
     <a href="#projectDocumentation">Project Documentation</a>
 </nav>
+
+<button id="themeToggle" class="theme-toggle" type="button">
+    🌙 Dark Mode
+</button>
+
 </header>
 
 <main>
@@ -46,19 +51,46 @@
 </div>
 
 
-        <h3>Demo Sign In</h3>
+       <h3>Account Access</h3>
 
-        <form id="demoForm">
-            <label for="nickname">Enter your nickname:</label>
-            <input
-                type="text"
-                id="nickname"
-                placeholder="Your nickname"
-                maxlength="20"
-                required
-            >
-            <button type="submit">Sign In</button>
-        </form>
+<form id="authForm">
+
+    <label for="fullName">Full Name</label>
+    <input
+        type="text"
+        id="fullName"
+        placeholder="Enter your full name"
+        required
+    >
+
+    <label for="email">Email Address</label>
+    <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        required
+    >
+
+    <label for="password">Password</label>
+    <input
+        type="password"
+        id="password"
+        placeholder="Create a password"
+        minlength="6"
+        required
+    >
+
+    <button type="submit" id="authSubmit">
+        Create Account
+    </button>
+
+    <button type="button" id="toggleAuth" class="secondary-btn">
+        Already have an account? Sign In
+    </button>
+
+    <p id="authMessage"></p>
+
+</form>
     </section>
 <!-- ADMIN MANAGEMENT SECTION -->
 <section id="admin" class="panel">
@@ -521,16 +553,6 @@ understand the possible outcome and connect it to a suitable practice.
     <p>No practice attempts logged yet.</p>
 </div>
 
-<h4>Practice History</h4>
-
-<p>
-    Review the practices completed and the dates on which
-    they were logged. Multiple attempts are displayed separately.
-</p>
-
-<div id="practiceLogList">
-    <p>No practice attempts logged yet.</p>
-</div>
 
 
     </section>
@@ -541,6 +563,8 @@ understand the possible outcome and connect it to a suitable practice.
     <p>Learning Activity Platform | SIP Project Demo</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script src="script.js"></script>
 
 <section id="projectDocumentation" class="panel">
