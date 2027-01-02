@@ -6,8 +6,14 @@
 
 // GET HTML ELEMENTS
 
-const demoForm = document.getElementById("demoForm");
-const nickname = document.getElementById("nickname");
+const authForm = document.getElementById("authForm");
+const fullName = document.getElementById("fullName");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const authSubmit = document.getElementById("authSubmit");
+const toggleAuth = document.getElementById("toggleAuth");
+const authMessage = document.getElementById("authMessage");
+
 const profile = document.getElementById("profile");
 const profileName = document.getElementById("profileName");
 const signOut = document.getElementById("signOut");
@@ -252,7 +258,102 @@ extraJourneyPractices.forEach(function(practice) {
 });
 
 saveData();
+// ==========================================
+// NEW LEARNING ACTIVITIES AND PRACTICES
+// ==========================================
 
+if (localStorage.getItem("newLearningContentAdded") !== "yes") {
+
+    const newPractices = [
+        {
+            id: 106,
+            title: "Communication and Team Reflection",
+            description: "A practical exercise to reflect on communication, listening and teamwork.",
+            instructions: "Think about a recent group task. Write down how responsibilities were divided, whether everyone had an opportunity to share ideas and what could improve in the next group activity.",
+            tags: ["teamwork", "communication", "collaboration"]
+        },
+        {
+            id: 107,
+            title: "Digital Habits Audit",
+            description: "An exercise to understand how digital devices influence your daily routine.",
+            instructions: "Review your phone usage for one day. Identify your three most-used applications, note when distractions occur and choose one realistic boundary you would like to try.",
+            tags: ["digital-awareness", "focus", "self-awareness"]
+        },
+        {
+            id: 108,
+            title: "Weekly Planning Worksheet",
+            description: "A simple planning exercise to organise priorities and set achievable weekly goals.",
+            instructions: "List your important tasks for the week. Divide larger tasks into smaller steps, assign realistic time slots and identify one priority for each day. Review your progress at the end of the week.",
+            tags: ["planning", "goal-setting", "time-management"]
+        }
+    ];
+
+    const newActivities = [
+        {
+            id: 301,
+            title: "The Teamwork Challenge",
+            type: "game",
+            description: "Explore how communication and cooperation influence the success of a college group project.",
+            instructions: "Read the situation and consider the different ways the team could respond.",
+            content: "SCENARIO: Your group has to submit a project in five days. Two members are doing most of the work, while another member has not participated actively. CHOOSE A RESPONSE: A) Complete everything without involving the member. B) Discuss responsibilities with the entire team and divide the remaining work fairly. C) Ignore the situation until the submission deadline.",
+            reflectionQuestions: [
+                "Why is sharing responsibilities important in teamwork?",
+                "How could the team communicate without blaming anyone?",
+                "What would you do if a team member still did not participate?"
+            ],
+            outcomeTags: ["teamwork", "communication", "collaboration"],
+            practiceId: 106,
+            completed: false
+        },
+        {
+            id: 302,
+            title: "The Digital Distraction Dilemma",
+            type: "story",
+            description: "Understand how digital distractions can influence concentration and task completion.",
+            instructions: "Consider the student's routine and identify a practical way to manage distractions.",
+            content: "SCENARIO: A student begins studying for an examination but repeatedly checks messages, short videos and social media. After an hour, very little work has been completed. CHOOSE A RESPONSE: A) Continue studying while checking every notification. B) Keep the phone aside for a chosen study period and take a planned break later. C) Give up studying for the day.",
+            reflectionQuestions: [
+                "Which digital habits commonly interrupt your concentration?",
+                "How could planned breaks help manage distractions?",
+                "What one boundary could you try during your next study session?"
+            ],
+            outcomeTags: ["digital-awareness", "focus", "self-awareness"],
+            practiceId: 107,
+            completed: false
+        },
+        {
+            id: 303,
+            title: "The Weekly Goal-Setting Challenge",
+            type: "simulation",
+            description: "Practise turning broad academic goals into smaller and achievable weekly tasks.",
+            instructions: "Imagine planning a busy week. Identify priorities and create a realistic action plan.",
+            content: "SIMULATION: You have two assignments, an upcoming test, regular classes and personal commitments this week. CHOOSE A RESPONSE: A) Try to complete everything in one day. B) List the tasks, prioritise deadlines and divide the work across the week. C) Start with whichever task seems easiest and ignore the deadlines.",
+            reflectionQuestions: [
+                "What factors should influence the order of your tasks?",
+                "Why should a weekly plan include breaks and personal time?",
+                "What is one achievable goal you can set for this week?"
+            ],
+            outcomeTags: ["planning", "goal-setting", "time-management"],
+            practiceId: 108,
+            completed: false
+        }
+    ];
+
+    newPractices.forEach(function(practice) {
+        if (!practices.some(item => item.id === practice.id)) {
+            practices.push(practice);
+        }
+    });
+
+    newActivities.forEach(function(activity) {
+        if (!activities.some(item => item.id === activity.id)) {
+            activities.push(activity);
+        }
+    });
+
+    saveData();
+    localStorage.setItem("newLearningContentAdded", "yes");
+}
 
 
 // ==========================================
@@ -304,53 +405,190 @@ function getPracticeById(id) {
 
 
 // ==========================================
-// DEMO SIGN-IN
+// SUPABASE AUTHENTICATION
 // ==========================================
 
-demoForm.addEventListener("submit", function(event) {
+let isSignUp = true;
+
+// Switch between Sign Up and Sign In
+toggleAuth.addEventListener("click", function () {
+
+    isSignUp = !isSignUp;
+
+    fullName.hidden = !isSignUp;
+    fullName.previousElementSibling.hidden = !isSignUp;
+    fullName.required = isSignUp;
+
+    authSubmit.textContent = isSignUp
+        ? "Create Account"
+        : "Sign In";
+
+    toggleAuth.textContent = isSignUp
+        ? "Already have an account? Sign In"
+        : "New user? Create Account";
+
+    authMessage.textContent = "";
+});
+
+// Register or sign in
+authForm.addEventListener("submit", async function (event) {
+
     event.preventDefault();
 
-    const name = nickname.value.trim();
+    authSubmit.disabled = true;
+    authMessage.textContent = "Please wait...";
 
-    if (!name) {
-        alert("Please enter your nickname.");
+    let result;
+
+    if (isSignUp) {
+
+        result = await supabaseClient.auth.signUp({
+            email: email.value.trim(),
+            password: password.value,
+            options: {
+                data: {
+                    full_name: fullName.value.trim()
+                }
+            }
+        });
+
+    } else {
+
+        result = await supabaseClient.auth.signInWithPassword({
+            email: email.value.trim(),
+            password: password.value
+        });
+
+    }
+
+    authSubmit.disabled = false;
+
+    if (result.error) {
+        authMessage.textContent = result.error.message;
         return;
     }
 
-    profileName.textContent = name;
-    demoForm.hidden = true;
-    profile.hidden = false;
+    if (isSignUp) {
 
-    profile.scrollIntoView({ behavior: "smooth" });
+        authMessage.textContent =
+            "Account created! Check your email and verify your account.";
+
+        password.value = "";
+
+    } else {
+
+        profileName.textContent =
+            result.data.user.user_metadata.full_name ||
+            result.data.user.email;
+
+        profile.hidden = false;
+        authForm.hidden = true;
+
+        password.value = "";
+        authMessage.textContent = "";
+
+    }
+
 });
 
-signOut.addEventListener("click", function() {
+// Sign out
+signOut.addEventListener("click", async function () {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
     profile.hidden = true;
-    demoForm.hidden = false;
-    nickname.value = "";
+    authForm.hidden = false;
+    password.value = "";
+
 });
-// ADMIN LOGIN
-adminLoginForm.addEventListener("submit", function(event) {
+// ==========================================
+// RESTORE LOGIN SESSION AFTER PAGE REFRESH
+// ==========================================
+
+async function restoreSession() {
+
+    const { data, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error) {
+        console.error("Session error:", error);
+        return;
+    }
+
+    if (data.session) {
+
+        const user = data.session.user;
+
+        profileName.textContent =
+            user.user_metadata.full_name || user.email;
+
+        profile.hidden = false;
+        authForm.hidden = true;
+    }
+}
+
+restoreSession();
+// ==========================================
+// SUPABASE ADMIN ACCESS
+// ==========================================
+
+adminPassword.required = false;
+
+adminLoginForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    if (adminPassword.value === "admin123") {
-        isAdmin = true;
-        document.getElementById("adminLogin").hidden = true;
-        adminPanel.hidden = false;
-        document.getElementById("showActivityForm").hidden = false;
-document.getElementById("showPracticeForm").hidden = false;
-        adminLoginMessage.textContent = "";
-        adminPassword.value = "";
+    adminLoginMessage.textContent = "Checking admin access...";
 
-        alert("Admin login successful!");
-        renderActivities();
-renderPractices();
-    } else {
-        adminLoginMessage.textContent = "Incorrect password. Try again.";
-        adminPassword.value = "";
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        adminLoginMessage.textContent =
+            "Please sign in to your account first.";
+        return;
     }
-});
 
+    const { data: userProfile, error: profileError } =
+        await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", user.id)
+            .single();
+
+    if (profileError || !userProfile) {
+        adminLoginMessage.textContent =
+            "Unable to check your account role.";
+        return;
+    }
+
+    if (userProfile.role !== "admin") {
+        adminLoginMessage.textContent =
+            "Access denied. Admins only.";
+        return;
+    }
+
+    isAdmin = true;
+
+    document.getElementById("adminLogin").hidden = true;
+    adminPanel.hidden = false;
+
+    document.getElementById("showActivityForm").hidden = false;
+    document.getElementById("showPracticeForm").hidden = false;
+
+    adminLoginMessage.textContent = "";
+
+    renderActivities();
+    renderPractices();
+
+    alert("Admin access granted!");
+
+});
 
 // ==========================================
 // ACTIVITY FORM
@@ -380,8 +618,10 @@ function resetActivityForm() {
 
 
 // SAVE OR UPDATE ACTIVITY
-activityForm.addEventListener("submit", function(event) {
+activityForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
+
     if (!isAdmin) return;
 
     const title = document.getElementById("activityTitle").value.trim();
@@ -406,38 +646,50 @@ activityForm.addEventListener("submit", function(event) {
     }
 
     const activityData = {
-        id: editingActivityId || Date.now(),
-        title,
-        type,
-        description,
-        instructions,
-        content,
-        reflectionQuestions,
-        outcomeTags,
-        practiceId: practiceId ? Number(practiceId) : null,
-        completed: editingActivityId
-            ? activities.find(a => a.id === editingActivityId).completed
-            : false
+        title: title,
+        type: type,
+        description: description,
+        instructions: instructions,
+        content: content,
+        reflection_questions: reflectionQuestions,
+        outcome_tags: outcomeTags,
+        practice_id: practiceId ? Number(practiceId) : null
     };
 
-    if (editingActivityId) {
-        const index = activities.findIndex(
-            activity => activity.id === editingActivityId
-        );
+    let result;
 
-        activities[index] = activityData;
-        alert("Activity updated successfully!");
+    if (editingActivityId) {
+
+        result = await supabaseClient
+            .from("activities")
+            .update(activityData)
+            .eq("id", editingActivityId);
+
     } else {
-        activities.push(activityData);
-        alert("New activity added successfully!");
+
+        result = await supabaseClient
+            .from("activities")
+            .insert([activityData]);
+
     }
 
-    saveData();
+    if (result.error) {
+        console.error("Activity save error:", result.error);
+        alert("Could not save activity: " + result.error.message);
+        return;
+    }
+
+    alert(
+        editingActivityId
+            ? "Activity updated successfully!"
+            : "New activity added successfully!"
+    );
+
     resetActivityForm();
     activityEditor.hidden = true;
 
-    renderActivities();
-    renderProgress();
+    await loadLearningContentFromSupabase();
+
 });
 
 
@@ -542,29 +794,73 @@ function renderActivities() {
 // ACTIVITY EDIT AND DELETE
 // ==========================================
 
-activityList.addEventListener("click", function(event) {
+activityList.addEventListener("click", async function(event) {
+
     const button = event.target.closest("button[data-action]");
 
     if (!button) return;
 
     const id = Number(button.dataset.id);
     const action = button.dataset.action;
-    if ((action === "edit-practice" || action === "delete-practice") && !isAdmin) {
-    return;
-}
+
+    if ((action === "edit" || action === "delete") && !isAdmin) {
+        return;
+    }
 
     const activity = activities.find(item => item.id === id);
 
     if (!activity) return;
 
+    // COMPLETE OR UNCOMPLETE ACTIVITY
     if (action === "complete") {
+
+        const { data: { user } } =
+            await supabaseClient.auth.getUser();
+
+        if (!user) {
+            alert("Please sign in first.");
+            return;
+        }
+
+        if (!activity.completed) {
+
+            const { error } = await supabaseClient
+                .from("activity_completions")
+                .upsert({
+                    user_id: user.id,
+                    activity_id: id
+                }, {
+                    onConflict: "user_id,activity_id"
+                });
+
+            if (error) {
+                alert("Could not save completion: " + error.message);
+                return;
+            }
+
+        } else {
+
+            const { error } = await supabaseClient
+                .from("activity_completions")
+                .delete()
+                .eq("user_id", user.id)
+                .eq("activity_id", id);
+
+            if (error) {
+                alert("Could not update completion: " + error.message);
+                return;
+            }
+        }
+
         activity.completed = !activity.completed;
-        saveData();
+
         renderActivities();
         renderProgress();
     }
 
+    // EDIT ACTIVITY
     if (action === "edit") {
+
         editingActivityId = id;
 
         document.getElementById("activityTitle").value = activity.title;
@@ -580,6 +876,7 @@ activityList.addEventListener("click", function(event) {
             activity.outcomeTags.join(", ");
 
         renderPracticeOptions();
+
         document.getElementById("activityPractice").value =
             activity.practiceId || "";
 
@@ -592,16 +889,27 @@ activityList.addEventListener("click", function(event) {
         activityEditor.scrollIntoView({ behavior: "smooth" });
     }
 
+    // DELETE ACTIVITY
     if (action === "delete") {
-        if (confirm("Are you sure you want to delete this activity?")) {
-            activities = activities.filter(item => item.id !== id);
 
-            saveData();
-renderActivities();
-renderPractices();
-renderProgress();
+        if (confirm("Are you sure you want to delete this activity?")) {
+
+            const { error } = await supabaseClient
+                .from("activities")
+                .delete()
+                .eq("id", id);
+
+            if (error) {
+                alert("Could not delete activity: " + error.message);
+                return;
+            }
+
+            alert("Activity deleted successfully!");
+
+            await loadLearningContentFromSupabase();
         }
     }
+
 });
 
 
@@ -632,9 +940,11 @@ function resetPracticeForm() {
 }
 
 
-// SAVE OR UPDATE PRACTICE
-practiceForm.addEventListener("submit", function(event) {
+ // SAVE OR UPDATE PRACTICE
+practiceForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
+
     if (!isAdmin) return;
 
     const title = document.getElementById("practiceTitle").value.trim();
@@ -651,32 +961,46 @@ practiceForm.addEventListener("submit", function(event) {
     }
 
     const practiceData = {
-        id: editingPracticeId || Date.now(),
-        title,
-        description,
-        instructions,
-        tags
+        title: title,
+        description: description,
+        instructions: instructions,
+        tags: tags
     };
 
-    if (editingPracticeId) {
-        const index = practices.findIndex(
-            practice => practice.id === editingPracticeId
-        );
+    let result;
 
-        practices[index] = practiceData;
-        alert("Practice updated successfully!");
+    if (editingPracticeId) {
+
+        result = await supabaseClient
+            .from("practices")
+            .update(practiceData)
+            .eq("id", editingPracticeId);
+
     } else {
-        practices.push(practiceData);
-        alert("New practice added successfully!");
+
+        result = await supabaseClient
+            .from("practices")
+            .insert([practiceData]);
+
     }
 
-    saveData();
+    if (result.error) {
+        console.error("Practice save error:", result.error);
+        alert("Could not save practice: " + result.error.message);
+        return;
+    }
+
+    alert(
+        editingPracticeId
+            ? "Practice updated successfully!"
+            : "New practice added successfully!"
+    );
+
     resetPracticeForm();
     practiceEditor.hidden = true;
 
-    renderPractices();
-    renderPracticeOptions();
-    renderActivities();
+    await loadLearningContentFromSupabase();
+
 });
 
 
@@ -758,26 +1082,31 @@ function renderPractices() {
 // ==========================================
 // PRACTICE EDIT AND DELETE
 // ==========================================
+practiceList.addEventListener("click", async function(event) {
 
-practiceList.addEventListener("click", function(event) {
     const button = event.target.closest("button[data-action]");
 
     if (!button) return;
 
     const id = Number(button.dataset.id);
     const action = button.dataset.action;
-    if ((action === "edit" || action === "delete") && !isAdmin) {
-    return;
-}
+
+    if ((action === "edit-practice" || action === "delete-practice") && !isAdmin) {
+        return;
+    }
 
     const practice = practices.find(item => item.id === id);
 
     if (!practice) return;
-    if (action === "start-practice") {
-    openPracticeSession(practice);
-}
 
+    // START PRACTICE
+    if (action === "start-practice") {
+        openPracticeSession(practice);
+    }
+
+    // EDIT PRACTICE
     if (action === "edit-practice") {
+
         editingPracticeId = id;
 
         document.getElementById("practiceTitle").value = practice.title;
@@ -794,7 +1123,9 @@ practiceList.addEventListener("click", function(event) {
         practiceEditor.scrollIntoView({ behavior: "smooth" });
     }
 
+    // DELETE PRACTICE
     if (action === "delete-practice") {
+
         const linkedActivities = activities.filter(
             activity => Number(activity.practiceId) === id
         );
@@ -816,15 +1147,24 @@ practiceList.addEventListener("click", function(event) {
         }
 
         if (confirm("Are you sure you want to delete this practice?")) {
-            practices = practices.filter(item => item.id !== id);
 
-            saveData();
-            renderPractices();
-            renderPracticeOptions();
+            const { error } = await supabaseClient
+                .from("practices")
+                .delete()
+                .eq("id", id);
+
+            if (error) {
+                alert("Could not delete practice: " + error.message);
+                return;
+            }
+
+            alert("Practice deleted successfully!");
+
+            await loadLearningContentFromSupabase();
         }
     }
-});
 
+});
 
 // ==========================================
 // MATCHING PRACTICE OPTIONS
@@ -954,7 +1294,28 @@ function initializeApp() {
 
 
 initializeApp();
+// ===== DARK MODE TOGGLE =====
 
+const themeToggle = document.getElementById("themeToggle");
+
+const savedTheme = localStorage.getItem("learningPlatformTheme");
+
+if (savedTheme === "dark") {
+    document.body.dataset.theme = "dark";
+    themeToggle.textContent = "☀️ Light Mode";
+}
+
+themeToggle.addEventListener("click", function () {
+    if (document.body.dataset.theme === "dark") {
+        document.body.dataset.theme = "light";
+        localStorage.setItem("learningPlatformTheme", "light");
+        themeToggle.textContent = "🌙 Dark Mode";
+    } else {
+        document.body.dataset.theme = "dark";
+        localStorage.setItem("learningPlatformTheme", "dark");
+        themeToggle.textContent = "☀️ Light Mode";
+    }
+});
 
 
  // ==========================================
@@ -1209,8 +1570,7 @@ choiceButtons.forEach(function(button) {
 // ==========================================
 // SAVE JOURNEY REFLECTION AND LOG THE CHOICE
 // ==========================================
-
-saveJourneyReflection.addEventListener("click", function() {
+saveJourneyReflection.addEventListener("click", async function() {
 
     if (!currentJourney || !currentJourneyResult) {
         alert("Please select a simulated journey first.");
@@ -1225,9 +1585,37 @@ saveJourneyReflection.addEventListener("click", function() {
         return;
     }
 
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        alert("Please sign in before saving your reflection.");
+        return;
+    }
+
     const journeyName = currentJourney === "exam"
         ? "Exam Anxiety and Fear of Failure"
         : "Phone Usage and Study Distractions";
+
+    const practice = getPracticeById(currentJourneyResult.practiceId);
+
+    const { error } = await supabaseClient
+        .from("journey_reflections")
+        .insert({
+            user_id: user.id,
+            journey_name: journeyName,
+            choice: currentJourneyChoice,
+            reflection: reflection,
+            outcome: currentJourneyResult.outcome,
+            practice_id: currentJourneyResult.practiceId,
+            practice_name: practice ? practice.title : ""
+        });
+
+    if (error) {
+        console.error("Journey reflection error:", error);
+        alert("Could not save reflection: " + error.message);
+        return;
+    }
 
     const logEntry = {
         id: Date.now(),
@@ -1236,18 +1624,11 @@ saveJourneyReflection.addEventListener("click", function() {
         reflection: reflection,
         outcome: currentJourneyResult.outcome,
         practiceId: currentJourneyResult.practiceId,
-        practiceName: getPracticeById(
-            currentJourneyResult.practiceId
-        ).title,
+        practiceName: practice ? practice.title : "",
         completedAt: new Date().toLocaleString()
     };
 
     journeyLogs.push(logEntry);
-
-    localStorage.setItem(
-        "journeyLogs",
-        JSON.stringify(journeyLogs)
-    );
 
     journeySaveMessage.textContent =
         "Your simulated journey choice and reflection have been saved.";
@@ -1324,27 +1705,40 @@ startPractice.addEventListener("click", function() {
 });
 
 
-finishPractice.addEventListener("click", function() {
+finishPractice.addEventListener("click", async function() {
 
     if (!activePractice) return;
 
-    // Create a new log entry
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        alert("Please sign in before completing a practice.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("practice_attempts")
+        .insert({
+            user_id: user.id,
+            practice_id: activePractice.id,
+            practice_name: activePractice.title
+        });
+
+    if (error) {
+        console.error("Practice attempt error:", error);
+        alert("Could not save practice attempt: " + error.message);
+        return;
+    }
+
     const logEntry = {
         id: Date.now(),
         practiceName: activePractice.title,
         completedAt: new Date().toLocaleString()
     };
 
-    // Add the entry without removing old logs
     practiceLogs.push(logEntry);
 
-    // Save all practice logs
-    localStorage.setItem(
-        "practiceLogs",
-        JSON.stringify(practiceLogs)
-    );
-
-    // Show completion message
     sessionMessage.textContent =
         "Practice completed. Thank you for taking part.";
 
@@ -1352,10 +1746,8 @@ finishPractice.addEventListener("click", function() {
     stopPractice.hidden = true;
     sessionReflection.hidden = false;
 
-    // Display updated history
     renderPracticeLogs();
 });
-
 
 skipPractice.addEventListener("click", function() {
     sessionMessage.textContent =
@@ -1372,11 +1764,42 @@ stopPractice.addEventListener("click", function() {
     practiceSession.hidden = true;
     activePractice = null;
 });
-
-function renderJourneyLogs() {
+async function renderJourneyLogs() {
 
     const journeyLogList =
         document.getElementById("journeyLogList");
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        journeyLogs = [];
+        journeyLogList.innerHTML =
+            "<p>Sign in to view your journey history.</p>";
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("journey_reflections")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Journey history error:", error);
+        journeyLogList.innerHTML =
+            "<p>Unable to load journey history.</p>";
+        return;
+    }
+
+    journeyLogs = data.map(log => ({
+        journeyName: log.journey_name,
+        choice: log.choice,
+        reflection: log.reflection,
+        outcome: log.outcome,
+        practiceName: log.practice_name,
+        completedAt: new Date(log.created_at).toLocaleString()
+    }));
 
     journeyLogList.innerHTML = "";
 
@@ -1393,31 +1816,22 @@ function renderJourneyLogs() {
 
         logItem.innerHTML = `
             <h4>${escapeHTML(log.journeyName)}</h4>
-
             <p><strong>Selected Choice:</strong>
                 ${escapeHTML(log.choice)}</p>
-
             <p><strong>Reflection:</strong>
                 ${escapeHTML(log.reflection)}</p>
-
             <p><strong>Outcome:</strong>
                 ${escapeHTML(log.outcome)}</p>
-
             <p><strong>Suggested Practice:</strong>
                 ${escapeHTML(log.practiceName)}</p>
-
             <p><strong>Recorded on:</strong>
                 ${escapeHTML(log.completedAt)}</p>
         `;
 
         journeyLogList.appendChild(logItem);
-
     });
-
 }
-
-
-function renderPracticeLogs() {
+async function renderPracticeLogs() {
 
     const practiceLogList =
         document.getElementById("practiceLogList");
@@ -1425,11 +1839,39 @@ function renderPracticeLogs() {
     const practiceAttemptCount =
         document.getElementById("practiceAttemptCount");
 
-    practiceLogList.innerHTML = "";
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
 
-    // Display total completed practice attempts
+    if (userError || !user) {
+        practiceLogs = [];
+        practiceAttemptCount.textContent = "0 attempts completed";
+        practiceLogList.innerHTML =
+            "<p>Sign in to view your practice history.</p>";
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("practice_attempts")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("completed_at", { ascending: false });
+
+    if (error) {
+        console.error("Practice history error:", error);
+        practiceLogList.innerHTML =
+            "<p>Unable to load practice history.</p>";
+        return;
+    }
+
+    practiceLogs = data.map(log => ({
+        practiceName: log.practice_name,
+        completedAt: new Date(log.completed_at).toLocaleString()
+    }));
+
     practiceAttemptCount.textContent =
         practiceLogs.length + " attempts completed";
+
+    practiceLogList.innerHTML = "";
 
     if (practiceLogs.length === 0) {
         practiceLogList.innerHTML =
@@ -1440,7 +1882,6 @@ function renderPracticeLogs() {
     practiceLogs.forEach(function(log, index) {
 
         const logItem = document.createElement("div");
-
         logItem.className = "item-card";
 
         logItem.innerHTML = `
@@ -1456,3 +1897,89 @@ function renderPracticeLogs() {
         practiceLogList.appendChild(logItem);
     });
 }
+// ==========================================
+// LOAD ACTIVITIES AND PRACTICES FROM SUPABASE
+// ==========================================
+
+async function loadLearningContentFromSupabase() {
+
+    // Get the currently signed-in user
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        console.error("User loading error:", userError);
+        return;
+    }
+
+    // Load practices
+    const { data: practiceRows, error: practiceError } =
+        await supabaseClient
+            .from("practices")
+            .select("*")
+            .order("id");
+
+    if (practiceError) {
+        console.error("Practice loading error:", practiceError);
+        return;
+    }
+
+    practices = practiceRows.map(practice => ({
+        id: Number(practice.id),
+        title: practice.title,
+        description: practice.description,
+        instructions: practice.instructions,
+        tags: practice.tags || []
+    }));
+
+    // Load activities
+    const { data: activityRows, error: activityError } =
+        await supabaseClient
+            .from("activities")
+            .select("*")
+            .order("id");
+
+    if (activityError) {
+        console.error("Activity loading error:", activityError);
+        return;
+    }
+
+    // Load completed activity records for this user
+    const { data: completionRows, error: completionError } =
+        await supabaseClient
+            .from("activity_completions")
+            .select("activity_id")
+            .eq("user_id", user.id);
+
+    if (completionError) {
+        console.error("Completion loading error:", completionError);
+        return;
+    }
+
+    const completedActivityIds = completionRows.map(
+        completion => Number(completion.activity_id)
+    );
+
+    // Set the correct completion status
+    activities = activityRows.map(activity => ({
+        id: Number(activity.id),
+        title: activity.title,
+        type: activity.type,
+        description: activity.description,
+        instructions: activity.instructions,
+        content: activity.content || "",
+        reflectionQuestions: activity.reflection_questions || [],
+        outcomeTags: activity.outcome_tags || [],
+        practiceId: activity.practice_id,
+        completed: completedActivityIds.includes(Number(activity.id))
+    }));
+
+    renderActivities();
+    renderPractices();
+    renderPracticeOptions();
+    renderProgress();
+
+    console.log("Learning content loaded from Supabase!");
+}
+
+loadLearningContentFromSupabase();

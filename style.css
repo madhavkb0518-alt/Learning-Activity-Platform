@@ -969,3 +969,1584 @@ footer {
     margin: 0;
 }
 
+/* ===== MODERN LEARNING DASHBOARD MAKEOVER ===== */
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --navy: #172554;
+    --background: #f4f6ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --radius: 18px;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(circle at top left, #e0e7ff, transparent 35%),
+        var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+.header {
+    background: linear-gradient(120deg, #172554, #3730a3, #6366f1);
+    color: white;
+    padding: 38px 7%;
+    border: none;
+}
+
+.header h1 {
+    color: white;
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.header p {
+    color: #dbeafe;
+    font-size: 16px;
+}
+
+nav {
+    gap: 10px;
+    margin-top: 25px;
+}
+
+nav a {
+    color: white;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 30px;
+    padding: 10px 19px;
+    transition: 0.25s;
+}
+
+nav a:hover {
+    background: white;
+    color: #3730a3;
+    transform: translateY(-2px);
+}
+
+/* MAIN LAYOUT */
+
+main {
+    max-width: 1120px;
+    padding: 35px 20px;
+}
+
+.panel {
+    background: rgba(255,255,255,0.94);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 30px rgba(30,41,59,0.06);
+}
+
+.panel h2 {
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.panel h3 {
+    color: #334155;
+}
+
+/* BUTTONS */
+
+button {
+    background: linear-gradient(135deg, #6366f1, #4338ca);
+    color: white;
+    border-radius: 11px;
+    padding: 12px 19px;
+    font-weight: 650;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 12px rgba(79,70,229,0.16);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #4f46e5, #312e81);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(79,70,229,0.22);
+}
+
+.secondary-btn {
+    background: #64748b;
+}
+
+.danger-btn {
+    background: #dc2626;
+}
+
+/* ACTIVITY AND PRACTICE CARDS */
+
+.item-list {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.item-card {
+    border: 1px solid #e0e7ff;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 5px 18px rgba(30,41,59,0.05);
+    transition: 0.25s ease;
+}
+
+.item-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(30,41,59,0.1);
+    border-color: #a5b4fc;
+}
+
+.item-card h3 {
+    color: #3730a3;
+}
+
+.type-label {
+    background: #e0e7ff;
+    color: #3730a3;
+    border-radius: 30px;
+    padding: 6px 12px;
+}
+
+/* SIMULATED JOURNEYS */
+
+#choicePracticeFlow {
+    background: linear-gradient(145deg, #eef2ff, #f5f3ff);
+    border: 1px solid #c7d2fe;
+}
+
+#choicePracticeFlow h2 {
+    color: #312e81;
+}
+
+.journey-card {
+    background: white;
+    border: 1px solid #e0e7ff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 18px rgba(30,41,59,0.04);
+}
+
+.journey-card h3 {
+    color: #4338ca;
+}
+
+.choice-btn {
+    background: #eef2ff;
+    color: #312e81;
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.choice-btn:hover {
+    background: #4338ca;
+    color: white;
+}
+
+#choiceReflection {
+    background: white;
+    border: 1px solid #c7d2fe;
+    border-radius: 16px;
+}
+
+#reflectionMessage {
+    background: #eef2ff;
+    color: #3730a3;
+}
+
+#outcomeMessage {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+#suggestedPractice {
+    background: #ecfdf5;
+    color: #166534;
+}
+
+/* FORMS */
+
+input, select, textarea {
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 13px 15px;
+    background: #fbfcff;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+}
+
+label {
+    color: #334155;
+}
+
+/* EDITORS AND ADMIN */
+
+.editor, .admin-card {
+    background: #f8faff;
+    border: 1px solid #e0e7ff;
+    border-radius: 15px;
+}
+
+.admin-card {
+    padding: 24px;
+}
+
+.admin-card h3 {
+    color: #3730a3;
+}
+
+/* PROGRESS */
+
+.progress-box {
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+    border: 1px solid #c7d2fe;
+    border-radius: 15px;
+}
+
+.progress-track {
+    height: 13px;
+    background: #dbeafe;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+}
+
+/* NOTICES */
+
+.demo-notice {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 5px solid #f59e0b;
+    border-radius: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #172554;
+    color: #cbd5e1;
+    border: none;
+    padding: 25px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 25px 18px;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    nav a {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    main {
+        padding: 18px 12px;
+    }
+
+    .panel {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .item-list {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-card {
+        padding: 17px;
+    }
+
+    button {
+        border-radius: 10px;
+    }
+}
+
+/* ===== PREMIUM UI ENHANCEMENTS ===== */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Better text selection */
+::selection {
+    background: #6366f1;
+    color: white;
+}
+
+/* Main sections */
+.panel {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(49, 46, 129, 0.10);
+}
+
+/* Section heading decoration */
+.panel h2 {
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+}
+
+.panel h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #6366f1, #a78bfa);
+}
+
+/* Cards */
+.item-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff, #f8faff);
+}
+
+.item-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #6366f1, #a78bfa);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.item-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Better buttons */
+button {
+    cursor: pointer;
+    letter-spacing: 0.2px;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Navigation polish */
+nav a {
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+}
+
+nav a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+/* Form improvements */
+input, textarea, select {
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+input:hover, textarea:hover, select:hover {
+    border-color: #818cf8;
+}
+
+/* Progress animation */
+.progress-fill {
+    border-radius: 20px;
+    transition: width 0.8s ease;
+}
+
+/* Journey section */
+.journey-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.journey-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(79, 70, 229, 0.10);
+}
+
+/* Choice buttons */
+.choice-btn {
+    transition: all 0.25s ease;
+}
+
+.choice-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Footer polish */
+footer {
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #eef2ff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #a5b4fc;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6366f1;
+}
+
+/* Entrance animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel {
+    animation: fadeUp 0.5s ease both;
+}
+
+/* Mobile refinements */
+@media (max-width: 600px) {
+    .panel:hover,
+    .item-card:hover,
+    .journey-card:hover {
+        transform: none;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== ULTRA MODERN DASHBOARD EFFECTS ===== */
+
+/* Animated background */
+body {
+    background: linear-gradient(-45deg, #eef2ff, #f5f3ff, #e0e7ff, #f8fafc);
+    background-size: 400% 400%;
+    animation: backgroundFlow 15s ease infinite;
+}
+
+@keyframes backgroundFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glass effect panels */
+.panel {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Premium header */
+.header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.09);
+    top: -150px;
+    right: 8%;
+    z-index: -1;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(167,139,250,0.16);
+    bottom: -110px;
+    right: 30%;
+    z-index: -1;
+}
+
+/* Glowing cards */
+.item-card:hover {
+    box-shadow:
+        0 15px 35px rgba(79,70,229,0.13),
+        0 0 0 1px rgba(129,140,248,0.2);
+}
+
+/* Premium type labels */
+.type-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Better form appearance */
+input, select, textarea {
+    box-shadow: 0 2px 6px rgba(30,41,59,0.03);
+}
+
+input:focus, select:focus, textarea:focus {
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Button shine effect */
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.25),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+button:hover::after {
+    left: 130%;
+}
+
+/* Stronger section hierarchy */
+.panel h2 {
+    letter-spacing: -0.6px;
+}
+
+.panel h3 {
+    letter-spacing: -0.3px;
+}
+
+/* Smooth card transitions */
+.item-card, .journey-card {
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Refined footer */
+footer {
+    background: linear-gradient(120deg, #172554, #312e81, #4338ca);
+}
+
+/* Mobile performance */
+@media (max-width: 600px) {
+    body {
+        animation: none;
+    }
+
+    .panel {
+        backdrop-filter: blur(8px);
+    }
+}
+
+/* ===== PREMIUM VISUAL UPGRADE ===== */
+
+/* Modern typography */
+body {
+    letter-spacing: 0.1px;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    letter-spacing: -0.8px;
+}
+
+/* Colorful background glow */
+body {
+    background:
+        radial-gradient(ellipse at 10% 15%, rgba(129,140,248,0.22), transparent 32%),
+        radial-gradient(ellipse at 90% 45%, rgba(196,181,253,0.25), transparent 30%),
+        radial-gradient(ellipse at 45% 95%, rgba(147,197,253,0.2), transparent 35%),
+        #f5f6ff;
+}
+
+/* Header depth */
+.header {
+    box-shadow: 0 15px 40px rgba(49,46,129,0.25);
+}
+
+.header h1 {
+    text-shadow: 0 3px 15px rgba(255,255,255,0.15);
+}
+
+/* Navigation glow */
+nav a {
+    position: relative;
+    overflow: hidden;
+}
+
+nav a:hover {
+    box-shadow: 0 5px 18px rgba(255,255,255,0.2);
+}
+
+/* Colorful section borders */
+.panel {
+    border-top: 3px solid transparent;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)),
+        linear-gradient(110deg, #818cf8, #c084fc, #60a5fa);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+/* Attractive cards */
+.item-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 100%);
+    border: 1px solid #ddd6fe;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.item-card h3 {
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.item-card p {
+    color: #64748b;
+}
+
+/* Card hover glow */
+.item-card:hover {
+    transform: translateY(-7px) scale(1.01);
+    box-shadow: 0 18px 35px rgba(99,102,241,0.16);
+}
+
+/* Better buttons */
+button {
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 14px;
+    box-shadow: 0 6px 15px rgba(79,70,229,0.2);
+}
+
+button:hover {
+    box-shadow: 0 9px 22px rgba(79,70,229,0.3);
+}
+
+/* Journey cards */
+.journey-card {
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffffff, #f3f0ff);
+    border: 1px solid #ddd6fe;
+}
+
+.journey-card:hover {
+    border-color: #818cf8;
+}
+
+/* Reflection section */
+#choiceReflection {
+    box-shadow: 0 10px 30px rgba(99,102,241,0.08);
+    padding: 24px;
+}
+
+#reflectionMessage {
+    border-left: 4px solid #6366f1;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+/* Progress section */
+.progress-box {
+    box-shadow: 0 8px 20px rgba(99,102,241,0.08);
+    padding: 22px;
+}
+
+.progress-fill {
+    box-shadow: 0 0 12px rgba(99,102,241,0.4);
+}
+
+/* Form focus */
+input:focus, select:focus, textarea:focus {
+    box-shadow: 0 0 0 4px rgba(129,140,248,0.18);
+}
+
+/* Small visual separator */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c7d2fe, transparent);
+    margin: 25px 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#6366f1, #a78bfa);
+}
+
+/* Selection and accessibility */
+a:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .item-card {
+        padding: 19px;
+    }
+
+    .item-card:hover {
+        transform: none;
+    }
+}
+/* ================= DARK MODE ================= */
+
+.theme-toggle {
+    display: block;
+    margin: 18px auto;
+    padding: 11px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: white;
+    color: #312e81;
+    transform: translateY(-2px);
+}
+
+body[data-theme="dark"] {
+    background: #0b1120;
+    color: #e2e8f0;
+    animation: none;
+}
+
+body[data-theme="dark"] .header {
+    background: linear-gradient(135deg, #111827, #312e81);
+    color: white;
+}
+
+body[data-theme="dark"] nav a {
+    color: #e0e7ff;
+}
+
+body[data-theme="dark"] nav a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+body[data-theme="dark"] .panel,
+body[data-theme="dark"] .item-card,
+body[data-theme="dark"] .journey-card,
+body[data-theme="dark"] .admin-card,
+body[data-theme="dark"] .progress-box {
+    background: #172033;
+    background-image: none;
+    color: #e2e8f0;
+    border: 1px solid #293750;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] h4 {
+    color: #f1f5f9;
+}
+
+body[data-theme="dark"] p,
+body[data-theme="dark"] li,
+body[data-theme="dark"] label,
+body[data-theme="dark"] span {
+    color: #cbd5e1;
+}
+
+body[data-theme="dark"] input,
+body[data-theme="dark"] textarea,
+body[data-theme="dark"] select {
+    background: #0f172a;
+    color: #f1f5f9;
+    border: 1px solid #475569;
+}
+
+body[data-theme="dark"] input::placeholder,
+body[data-theme="dark"] textarea::placeholder {
+    color: #94a3b8;
+}
+
+body[data-theme="dark"] button:not(.theme-toggle) {
+    filter: brightness(0.9);
+}
+
+body[data-theme="dark"] a {
+    color: #a5b4fc;
+}
+
+body[data-theme="dark"] .progress-track {
+    background: #334155;
+}
+
+body[data-theme="dark"] footer {
+    background: #080d19;
+    color: #cbd5e1;
+}
+
+body[data-theme="dark"] .theme-toggle {
+    background: #facc15;
+    color: #1e293b;
+    border-color: #facc15;
+}
+
+body[data-theme="dark"] .theme-toggle:hover {
+    background: #fde68a;
+}
+/* ===== DARK MODE TEXT VISIBILITY FIX ===== */
+
+/* Fix text inside activity cards */
+body[data-theme="dark"] .panel strong,
+body[data-theme="dark"] .panel b {
+    color: #f1f5f9 !important;
+}
+
+/* Fix activity labels and headings */
+body[data-theme="dark"] .panel h4,
+body[data-theme="dark"] .panel h5 {
+    color: #e2e8f0 !important;
+}
+
+/* Fix simulated journey sections */
+body[data-theme="dark"] [class*="journey"],
+body[data-theme="dark"] [class*="scenario"] {
+    background-color: #172033 !important;
+    background-image: none !important;
+    color: #e2e8f0 !important;
+}
+
+/* Fix demo and safety notices */
+body[data-theme="dark"] [class*="notice"] {
+    background: #292b3d !important;
+    color: #f1f5f9 !important;
+    border-color: #64748b !important;
+}
+
+body[data-theme="dark"] [class*="notice"] p,
+body[data-theme="dark"] [class*="notice"] strong {
+    color: #e2e8f0 !important;
+}
+
+/* Fix text inside simulated journey sections */
+body[data-theme="dark"] [class*="journey"] p,
+body[data-theme="dark"] [class*="journey"] strong,
+body[data-theme="dark"] [class*="scenario"] p,
+body[data-theme="dark"] [class*="scenario"] strong {
+    color: #e2e8f0 !important;
+}
+
+/* Fix outcome tags */
+body[data-theme="dark"] [class*="tag"] {
+    color: #1e293b !important;
+}
+/* =====================================
+   FOREST & TERRACOTTA THEME
+===================================== */
+
+/* LIGHT MODE */
+
+body {
+    background: #f4efe6 !important;
+    color: #26332f;
+    animation: none;
+}
+
+.header {
+    background: linear-gradient(135deg, #203b35, #34574b) !important;
+    color: #fffaf1;
+}
+
+nav a {
+    color: #fffaf1 !important;
+}
+
+nav a:hover {
+    background: #a5ad83 !important;
+    color: #203b35 !important;
+}
+
+.panel,
+.item-card,
+.journey-card,
+.admin-card,
+.progress-box {
+    background: #fffaf1 !important;
+    background-image: none !important;
+    color: #26332f !important;
+    border: 1px solid #ded5c5 !important;
+    box-shadow: 0 8px 24px rgba(32, 59, 53, 0.08);
+}
+
+h1, h2, h3, h4, h5 {
+    color: #203b35;
+}
+
+p, li, label, span {
+    color: #46564e;
+}
+
+button:not(.theme-toggle) {
+    background: #c56a45;
+    color: #fffaf1;
+    border: 1px solid #c56a45;
+}
+
+button:not(.theme-toggle):hover {
+    background: #a95032;
+}
+
+input, textarea, select {
+    background: #fffdf8;
+    color: #26332f;
+    border: 1px solid #c9c0b0;
+}
+
+.demo-notice,
+.scope-notice {
+    background: #eee5d5 !important;
+    color: #493d30 !important;
+    border-left: 5px solid #c56a45;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.demo-notice p,
+.scope-notice,
+.scope-notice strong {
+    color: #493d30 !important;
+}
+
+#choicePracticeFlow {
+    background: #e9e4d8 !important;
+    color: #26332f !important;
+}
+
+#choicePracticeFlow h2 {
+    color: #203b35 !important;
+}
+
+#choicePracticeFlow p {
+    color: #46564e !important;
+}
+
+.journey-card {
+    background: #203b35 !important;
+    color: #fffaf1 !important;
+}
+
+.journey-card h3,
+.journey-card h4,
+.journey-card p {
+    color: #fffaf1 !important;
+}
+
+.choice-btn {
+    background: #e8dfce !important;
+    color: #26332f !important;
+    border: 1px solid #c9bba5 !important;
+}
+
+.choice-btn:hover {
+    background: #a5ad83 !important;
+}
+
+footer {
+    background: #203b35 !important;
+    color: #fffaf1 !important;
+}
+
+
+/* DARK MODE */
+
+body[data-theme="dark"] {
+    background: #101b18 !important;
+    color: #f2eee5 !important;
+    animation: none;
+}
+
+body[data-theme="dark"] .header {
+    background: linear-gradient(135deg, #142720, #29483b) !important;
+}
+
+body[data-theme="dark"] .panel,
+body[data-theme="dark"] .item-card,
+body[data-theme="dark"] .journey-card,
+body[data-theme="dark"] .admin-card,
+body[data-theme="dark"] .progress-box {
+    background: #1c2b26 !important;
+    background-image: none !important;
+    color: #f2eee5 !important;
+    border: 1px solid #354a40 !important;
+}
+
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] h4,
+body[data-theme="dark"] h5 {
+    color: #f2eee5 !important;
+}
+
+body[data-theme="dark"] p,
+body[data-theme="dark"] li,
+body[data-theme="dark"] label {
+    color: #cbd4ca !important;
+}
+
+body[data-theme="dark"] #choicePracticeFlow {
+    background: #1c2b26 !important;
+}
+
+body[data-theme="dark"] #choicePracticeFlow h2 {
+    color: #e5b18d !important;
+}
+
+body[data-theme="dark"] #choicePracticeFlow p {
+    color: #cbd4ca !important;
+}
+
+body[data-theme="dark"] .journey-card {
+    background: #263a31 !important;
+}
+
+body[data-theme="dark"] .journey-card h3,
+body[data-theme="dark"] .journey-card h4,
+body[data-theme="dark"] .journey-card p {
+    color: #f2eee5 !important;
+}
+
+body[data-theme="dark"] .demo-notice,
+body[data-theme="dark"] .scope-notice {
+    background: #3b3028 !important;
+    color: #f4dfc8 !important;
+    border-left: 5px solid #e08a65;
+}
+
+body[data-theme="dark"] .demo-notice p,
+body[data-theme="dark"] .scope-notice,
+body[data-theme="dark"] .scope-notice strong {
+    color: #f4dfc8 !important;
+}
+
+body[data-theme="dark"] .choice-btn {
+    background: #e8dfce !important;
+    color: #26332f !important;
+}
+
+body[data-theme="dark"] .choice-btn:hover {
+    background: #a5ad83 !important;
+}
+
+body[data-theme="dark"] input,
+body[data-theme="dark"] textarea,
+body[data-theme="dark"] select {
+    background: #14231d !important;
+    color: #f2eee5 !important;
+    border-color: #53695c !important;
+}
+
+body[data-theme="dark"] button:not(.theme-toggle) {
+    background: #c56a45;
+    color: #fffaf1;
+}
+
+body[data-theme="dark"] .theme-toggle {
+    background: #e08a65 !important;
+    color: #203b35 !important;
+    border-color: #e08a65;
+}
+
+body[data-theme="dark"] footer {
+    background: #0b1511 !important;
+    color: #f2eee5 !important;
+}
+/* =====================================
+   SLATE & SILVER THEME
+===================================== */
+
+/* LIGHT MODE */
+
+body {
+    background: #e8edf1 !important;
+    color: #263442 !important;
+    animation: none;
+}
+
+.header {
+    background: linear-gradient(135deg, #263746, #526779) !important;
+    color: #ffffff !important;
+}
+
+nav a {
+    color: #ffffff !important;
+}
+
+nav a:hover {
+    background: #aab7c4 !important;
+    color: #263442 !important;
+}
+
+.panel,
+.item-card,
+.journey-card,
+.admin-card,
+.progress-box {
+    background: #f8fafb !important;
+    background-image: none !important;
+    color: #263442 !important;
+    border: 1px solid #cbd5df !important;
+    box-shadow: 0 8px 24px rgba(38, 55, 70, 0.08);
+}
+
+h1, h2, h3, h4, h5 {
+    color: #34495e !important;
+}
+
+p, li, label {
+    color: #526779 !important;
+}
+
+button:not(.theme-toggle) {
+    background: #526779 !important;
+    color: #ffffff !important;
+    border: 1px solid #526779 !important;
+}
+
+button:not(.theme-toggle):hover {
+    background: #34495e !important;
+}
+
+input, textarea, select {
+    background: #ffffff !important;
+    color: #263442 !important;
+    border: 1px solid #aab7c4 !important;
+}
+
+#choicePracticeFlow {
+    background: #dce3e9 !important;
+    color: #263442 !important;
+}
+
+#choicePracticeFlow h2 {
+    color: #34495e !important;
+}
+
+#choicePracticeFlow p {
+    color: #526779 !important;
+}
+
+.journey-card {
+    background: #34495e !important;
+    color: #ffffff !important;
+}
+
+.journey-card h3,
+.journey-card h4,
+.journey-card p {
+    color: #f1f5f8 !important;
+}
+
+.choice-btn {
+    background: #e8edf1 !important;
+    color: #263442 !important;
+    border: 1px solid #aab7c4 !important;
+}
+
+.choice-btn:hover {
+    background: #cbd5df !important;
+}
+
+.demo-notice,
+.scope-notice {
+    background: #e1e7ec !important;
+    color: #34495e !important;
+    border-left: 5px solid #71869a !important;
+}
+
+.demo-notice p,
+.scope-notice,
+.scope-notice strong {
+    color: #34495e !important;
+}
+
+footer {
+    background: #263746 !important;
+    color: #ffffff !important;
+}
+
+
+/* DARK MODE */
+
+body[data-theme="dark"] {
+    background: #151d26 !important;
+    color: #e8edf1 !important;
+}
+
+body[data-theme="dark"] .header {
+    background: linear-gradient(135deg, #202a33, #34495e) !important;
+}
+
+body[data-theme="dark"] .panel,
+body[data-theme="dark"] .item-card,
+body[data-theme="dark"] .journey-card,
+body[data-theme="dark"] .admin-card,
+body[data-theme="dark"] .progress-box {
+    background: #222e39 !important;
+    background-image: none !important;
+    color: #e8edf1 !important;
+    border: 1px solid #3b4b5a !important;
+}
+
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] h4,
+body[data-theme="dark"] h5 {
+    color: #e8edf1 !important;
+}
+
+body[data-theme="dark"] p,
+body[data-theme="dark"] li,
+body[data-theme="dark"] label {
+    color: #c4ced8 !important;
+}
+
+body[data-theme="dark"] #choicePracticeFlow {
+    background: #222e39 !important;
+}
+
+body[data-theme="dark"] #choicePracticeFlow h2 {
+    color: #dce3e9 !important;
+}
+
+body[data-theme="dark"] #choicePracticeFlow p {
+    color: #c4ced8 !important;
+}
+
+body[data-theme="dark"] .journey-card {
+    background: #293744 !important;
+}
+
+body[data-theme="dark"] .journey-card h3,
+body[data-theme="dark"] .journey-card h4,
+body[data-theme="dark"] .journey-card p {
+    color: #e8edf1 !important;
+}
+
+body[data-theme="dark"] .demo-notice,
+body[data-theme="dark"] .scope-notice {
+    background: #354451 !important;
+    color: #e8edf1 !important;
+    border-left: 5px solid #aab7c4 !important;
+}
+
+body[data-theme="dark"] .demo-notice p,
+body[data-theme="dark"] .scope-notice,
+body[data-theme="dark"] .scope-notice strong {
+    color: #e8edf1 !important;
+}
+
+body[data-theme="dark"] .choice-btn {
+    background: #dce3e9 !important;
+    color: #263442 !important;
+}
+
+body[data-theme="dark"] .choice-btn:hover {
+    background: #aab7c4 !important;
+}
+
+body[data-theme="dark"] input,
+body[data-theme="dark"] textarea,
+body[data-theme="dark"] select {
+    background: #18232d !important;
+    color: #e8edf1 !important;
+    border-color: #526779 !important;
+}
+
+body[data-theme="dark"] button:not(.theme-toggle) {
+    background: #71869a !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] .theme-toggle {
+    background: #c4ced8 !important;
+    color: #263442 !important;
+    border-color: #c4ced8 !important;
+}
+
+body[data-theme="dark"] footer {
+    background: #101820 !important;
+    color: #e8edf1 !important;
+}
+/* =================================
+   HIGH CONTRAST SLATE & SILVER
+================================= */
+
+/* LIGHT MODE */
+
+body {
+    background: #e9eef3 !important;
+    color: #172b3a !important;
+}
+
+.header {
+    background: linear-gradient(135deg, #172b3a, #405d73) !important;
+}
+
+nav a {
+    color: #ffffff !important;
+}
+
+.panel,
+.item-card,
+.journey-card,
+.admin-card,
+.progress-box {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #172b3a !important;
+    border: 1px solid #aab9c7 !important;
+    box-shadow: 0 8px 24px rgba(23, 43, 58, 0.12);
+}
+
+h1, h2, h3, h4, h5 {
+    color: #142c40 !important;
+}
+
+p, li, label {
+    color: #34495e !important;
+}
+
+button:not(.theme-toggle) {
+    background: #244b68 !important;
+    color: #ffffff !important;
+    border: 1px solid #244b68 !important;
+}
+
+input, textarea, select {
+    background: #ffffff !important;
+    color: #172b3a !important;
+    border: 1px solid #8195a8 !important;
+}
+
+#choicePracticeFlow {
+    background: #d4dee7 !important;
+    color: #172b3a !important;
+}
+
+#choicePracticeFlow h2,
+#choicePracticeFlow p {
+    color: #172b3a !important;
+}
+
+.journey-card {
+    background: #243b50 !important;
+    color: #ffffff !important;
+}
+
+.journey-card h3,
+.journey-card h4,
+.journey-card p {
+    color: #ffffff !important;
+}
+
+.choice-btn {
+    background: #f0f4f7 !important;
+    color: #142c40 !important;
+    border: 2px solid #9aabba !important;
+}
+
+.demo-notice,
+.scope-notice {
+    background: #fff1d6 !important;
+    color: #493718 !important;
+    border-left: 5px solid #d18a26 !important;
+}
+
+.demo-notice p,
+.scope-notice,
+.scope-notice strong {
+    color: #493718 !important;
+}
+
+
+/* DARK MODE */
+
+body[data-theme="dark"] {
+    background: #080d13 !important;
+    color: #f5f8fb !important;
+}
+
+body[data-theme="dark"] .header {
+    background: linear-gradient(135deg, #080d13, #1b3042) !important;
+}
+
+body[data-theme="dark"] .panel,
+body[data-theme="dark"] .item-card,
+body[data-theme="dark"] .journey-card,
+body[data-theme="dark"] .admin-card,
+body[data-theme="dark"] .progress-box {
+    background: #18232e !important;
+    background-image: none !important;
+    color: #f5f8fb !important;
+    border: 1px solid #425466 !important;
+}
+
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] h4,
+body[data-theme="dark"] h5 {
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] p,
+body[data-theme="dark"] li,
+body[data-theme="dark"] label {
+    color: #d6e0e9 !important;
+}
+
+body[data-theme="dark"] #choicePracticeFlow {
+    background: #101b25 !important;
+}
+
+body[data-theme="dark"] #choicePracticeFlow h2,
+body[data-theme="dark"] #choicePracticeFlow p {
+    color: #f5f8fb !important;
+}
+
+body[data-theme="dark"] .journey-card {
+    background: #263b4e !important;
+}
+
+body[data-theme="dark"] .journey-card h3,
+body[data-theme="dark"] .journey-card h4,
+body[data-theme="dark"] .journey-card p {
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] .choice-btn {
+    background: #dce6ee !important;
+    color: #142c40 !important;
+    border: 2px solid #ffffff !important;
+}
+
+body[data-theme="dark"] .demo-notice,
+body[data-theme="dark"] .scope-notice {
+    background: #493718 !important;
+    color: #fff1d6 !important;
+    border-left: 5px solid #f2b84b !important;
+}
+
+body[data-theme="dark"] .demo-notice p,
+body[data-theme="dark"] .scope-notice,
+body[data-theme="dark"] .scope-notice strong {
+    color: #fff1d6 !important;
+}
+
+body[data-theme="dark"] input,
+body[data-theme="dark"] textarea,
+body[data-theme="dark"] select {
+    background: #0c151e !important;
+    color: #ffffff !important;
+    border: 1px solid #71869a !important;
+}
+
+body[data-theme="dark"] button:not(.theme-toggle) {
+    background: #91b9d8 !important;
+    color: #102333 !important;
+    border: 1px solid #b9d7ed !important;
+}
+
+body[data-theme="dark"] .theme-toggle {
+    background: #e4edf5 !important;
+    color: #142c40 !important;
+    border: 1px solid #ffffff !important;
+}
+
+body[data-theme="dark"] footer {
+    background: #05090e !important;
+    color: #ffffff !important;
+}
+/* Improve activity and practice form heading visibility */
+
+#activityEditor h2,
+#activityEditor h3,
+#practiceEditor h2,
+#practiceEditor h3,
+#activityEditor label,
+#practiceEditor label {
+    color: #263445 !important;
+    font-weight: 700;
+}
+
+/* Make form headings clearer */
+#activityEditor h2,
+#activityEditor h3,
+#practiceEditor h2,
+#practiceEditor h3 {
+    margin-bottom: 18px;
+}
